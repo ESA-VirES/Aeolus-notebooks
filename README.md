@@ -90,12 +90,15 @@ pytest --nbmake notebooks/01a__Intro-Jupyter-Python.ipynb
 
 Notebook `notebooks/03e1_Demo-CODA.ipynb` retrieves original Earth Explorer products from the ESA MAAP STAC Catalog:
 
-1. **Metadata Discovery:** Open and public via STAC API at `https://catalog.maap.eo.esa.int/catalogue/collections/AeolusBaseline16Products10`.
-2. **Asset Download:** Requires an OAuth2 bearer token from `https://iam.maap.eo.esa.int/realms/esa-maap/protocol/openid-connect/token`.
-3. **Credentials:** You can set the following environment variables:
-   * `MAAP_USERNAME` (or `DATAU`) - Your ESA Earth Observation / MAAP SSO username.
-   * `MAAP_PASSWORD` (or `DATAP`) - Your password.
-   * Or `MAAP_OFFLINE_TOKEN` - A 90-day offline refresh token generated from the ESA MAAP Portal.
+1. **Metadata Discovery:** Open and public via STAC API at `https://catalog.maap.eo.esa.int/catalogue/collections/AeolusBaseline16Products10` (or browser at `https://explorer.maap.eo.esa.int/mode/stac-browser/collections/AeolusBaseline16Products10`).
+2. **Long-Lasting Token Retrieval:**
+   * Visit the ESA MAAP portal: [https://portal.maap.eo.esa.int/ini/services/auth/token/](https://portal.maap.eo.esa.int/ini/services/auth/token/)
+   * Authenticate using NASA Earthdata Login (EDL) or EO Sign-in and copy your 90-day offline token.
+   * Documentation: [ESA MAAP Getting the Long-Lasting Token](https://docs.maap-project.org/en/hub/science/ESA_BIOMASS/ESA_BIOMASS_Simulated_Data_Access.html#Getting-the-ESA-MAAP-Long-Lasting-Token).
+3. **Usage:**
+   * Set the environment variable: `export MAAP_OFFLINE_TOKEN="<your_offline_token>"`
+   * The notebook exchanges this token for a short-lived access token with the ESA MAAP Keycloak service (`https://iam.maap.eo.esa.int/realms/esa-maap/protocol/openid-connect/token`) to download the `.DBL` and `.HDR` data assets.
+   * In automated builds or CI runs where no token is configured, the notebook safely skips live file downloading and preserves pre-computed outputs for display.
 
 ---
 
