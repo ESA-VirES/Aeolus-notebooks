@@ -133,3 +133,7 @@ dmypy.json
 
 # Jupyter book build
 _build
+
+# VirES and local data files
+.viresclient.ini
+files/
