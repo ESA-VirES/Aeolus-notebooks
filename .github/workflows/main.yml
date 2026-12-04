@@ -37,4 +37,4 @@ jobs:
               jupyter-book build --config _config.yml .
               '
       - name: Deploy to Netlify
-        run: npx --yes netlify-cli deploy --dir=_build/html --auth=${{ secrets.NETLIFY_AUTH_TOKEN }} --site=${{ secrets.NETLIFY_SITE_API_ID }} --prod
+        run: npx --yes netlify-cli deploy --dir=_build/html --auth=${{ secrets.NETLIFY_AUTH_TOKEN }} --site=${{ secrets.NETLIFY_SITE_API_ID }} --prod --no-build
