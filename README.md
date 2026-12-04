@@ -112,6 +112,6 @@ Deployment is automated via GitHub Actions workflows in `.github/workflows/`:
 ### Required GitHub Secrets:
 * `EOX_REGISTRY_USER`, `EOX_REGISTRY_PASSWORD`: Access to the GitLab container registry.
 * `VIRES_TOKEN`, `VIRES_TOKEN_STAGING`: VirES service authentication.
-* `DATAU`, `DATAP` (or `MAAP_USERNAME`, `MAAP_PASSWORD`): Credentials for MAAP data retrieval.
+* `MAAP_OFFLINE_TOKEN` (optional): 90-day ESA MAAP offline token for live product downloads.
 * `NETLIFY_AUTH_TOKEN`, `NETLIFY_SITE_API_ID`: Netlify deployment API credentials.
 

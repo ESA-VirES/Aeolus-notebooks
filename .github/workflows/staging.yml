@@ -20,12 +20,7 @@ jobs:
           docker run -v $GITHUB_WORKSPACE:/home/jovyan -u root \
             -e VIRES_TOKEN=${{ secrets.VIRES_TOKEN }} \
             -e VIRES_TOKEN_STAGING=${{ secrets.VIRES_TOKEN_STAGING }} \
-            -e DATAU=${{ secrets.DATAU }} \
-            -e DATAP=${{ secrets.DATAP }} \
-            -e MAAP_USERNAME=${{ secrets.DATAU }} \
-            -e MAAP_PASSWORD=${{ secrets.DATAP }} \
-            -e CALVALU=${{ secrets.CALVALU }} \
-            -e CALVALP=${{ secrets.CALVALP }} \
+            -e MAAP_OFFLINE_TOKEN=${{ secrets.MAAP_OFFLINE_TOKEN }} \
             -e CODA_DEFINITION=/usr/share/coda/definitions/ \
             registry.gitlab.eox.at/esa/vires_vre_ops/vre-aeolus-notebook:1.1.0-test2 \
             bash -c \
