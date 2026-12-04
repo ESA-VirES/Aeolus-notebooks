@@ -36,5 +36,9 @@ jobs:
               pytest --numprocesses 2 --nbmake --overwrite notebooks && \
               jupyter-book build --config _config-testing.yml .
               '
-      - name: Deploy preview with netlify
+      - name: Deploy staging to Netlify
+        if: github.event_name == 'push'
         run: npx --yes netlify-cli deploy --dir=_build/html --auth=${{ secrets.NETLIFY_AUTH_TOKEN }} --site=${{ secrets.NETLIFY_SITE_API_ID }} --alias=staging --no-build
+      - name: Deploy preview with Netlify
+        if: github.event_name == 'pull_request'
+        run: npx --yes netlify-cli deploy --dir=_build/html --auth=${{ secrets.NETLIFY_AUTH_TOKEN }} --site=${{ secrets.NETLIFY_SITE_API_ID }} --alias="pr-${{ github.event.number }}" --no-build
