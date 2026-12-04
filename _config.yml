@@ -6,6 +6,15 @@ author: "EOX et al."
 logo: ""
 only_build_toc_files: true
 
+exclude_patterns:
+  - ".venv/**"
+  - "venv/**"
+  - ".pytest_cache/**"
+  - "_build/**"
+  - "Thumbs.db"
+  - ".DS_Store"
+  - "**.ipynb_checkpoints"
+
 execute:
   execute_notebooks: cache
   run_in_temp: true
@@ -36,3 +45,8 @@ parse:
     - substitution
     - colon_fence
     - deflist
+
+sphinx:
+  config:
+    suppress_warnings:
+      - myst.xref_missing

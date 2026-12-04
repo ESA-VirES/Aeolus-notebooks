@@ -17,30 +17,31 @@ Some of these pages are generated from Jupyter notebooks which can be interacted
 - If you have problems with your VirES account or for other inquiries, please email [info@vires.services](mailto:info@vires.services)
 :::
 
-<!-- https://jupyterbook.org/content/content-blocks.html#panels -->
-````{panels}
-:column: col-sm
-```{link-button} https://aeolus.services
-:text: 
-:classes: stretched-link
-```
+<!-- https://sphinx-design.readthedocs.io/en/latest/grids.html -->
+::::{grid} 2 2 4 4
+:gutter: 2
+
+:::{grid-item-card}
+:link: https://aeolus.services
+:link-type: url
 ![vre_logo](images/vre_logo.svg)
----
-```{link-button} https://eox.at
-:text: 
-:classes: stretched-link
-```
+:::
+
+:::{grid-item-card}
+:link: https://eox.at
+:link-type: url
 ![eox_logo](images/EOX_Logo.png)
----
-```{link-button} https://earth.esa.int/eogateway/missions/aeolus
-:text: 
-:classes: stretched-link
-```
-![disc_logo](images/aeolus_logo.jpeg)
----
-```{link-button} https://www.esa.int
-:text: 
-:classes: stretched-link
-```
-![disc_logo](images/ESA_logo.png)
-````
+:::
+
+:::{grid-item-card}
+:link: https://earth.esa.int/eogateway/missions/aeolus
+:link-type: url
+![aeolus_logo](images/aeolus_logo.jpeg)
+:::
+
+:::{grid-item-card}
+:link: https://www.esa.int
+:link-type: url
+![esa_logo](images/ESA_logo.png)
+:::
+::::

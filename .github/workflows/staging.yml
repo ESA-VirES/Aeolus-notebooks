@@ -13,28 +13,32 @@ jobs:
       - name: Pull docker image
         run: |
           echo ${{ secrets.EOX_REGISTRY_PASSWORD }} | docker login -u ${{ secrets.EOX_REGISTRY_USER }} --password-stdin registry.gitlab.eox.at
-          docker pull registry.gitlab.eox.at/esa/vires_vre_ops/vre-aeolus-notebook:0.2.0d
-      - uses: actions/checkout@v2
+          docker pull registry.gitlab.eox.at/esa/vires_vre_ops/vre-aeolus-notebook:1.1.1-test2
+      - uses: actions/checkout@v4
       - name: Execute notebooks and build book
         run: |
+          chmod -R 777 $GITHUB_WORKSPACE
           docker run -v $GITHUB_WORKSPACE:/home/jovyan -u root \
+            -e CHOWN_HOME=yes \
+            -e CHOWN_HOME_OPTS='-R' \
             -e VIRES_TOKEN=${{ secrets.VIRES_TOKEN }} \
             -e VIRES_TOKEN_STAGING=${{ secrets.VIRES_TOKEN_STAGING }} \
-            -e DATAU=${{ secrets.DATAU }} \
-            -e DATAP=${{ secrets.DATAP }} \
-            -e CALVALU=${{ secrets.CALVALU }} \
-            -e CALVALP=${{ secrets.CALVALP }} \
+            -e MAAP_OFFLINE_TOKEN=${{ secrets.MAAP_OFFLINE_TOKEN }} \
             -e CODA_DEFINITION=/usr/share/coda/definitions/ \
-            registry.gitlab.eox.at/esa/vires_vre_ops/vre-aeolus-notebook:0.2.0d \
+            registry.gitlab.eox.at/esa/vires_vre_ops/vre-aeolus-notebook:1.1.1-test2 \
             bash -c \
               '
               # pip install --upgrade 'git+https://github.com/ESA-VirES/VirES-Python-Client@aeolus#egg=viresclient' && \
               viresclient set_token https://aeolus.services/ows $VIRES_TOKEN && \
               viresclient set_token https://staging.aeolus.services/ows $VIRES_TOKEN_STAGING && \
               viresclient set_default_server https://aeolus.services/ows && \
-              pip install jupyter-book==0.12.2 nbmake==1.2 pytest-xdist==2.5.0 && \
+              pip install -r requirements.txt && \
               pytest --numprocesses 2 --nbmake --overwrite notebooks && \
               jupyter-book build --config _config-testing.yml .
               '
-      - name: Deploy preview with netlify
-        run: netlify deploy --dir=_build/html --auth=${{ secrets.NETLIFY_AUTH_TOKEN }} --site=${{ secrets.NETLIFY_SITE_API_ID }}
+      - name: Deploy staging to Netlify
+        if: github.event_name == 'push'
+        run: npx --yes netlify-cli deploy --dir=_build/html --auth=${{ secrets.NETLIFY_AUTH_TOKEN }} --site=${{ secrets.NETLIFY_SITE_API_ID }} --alias=staging --no-build
+      - name: Deploy preview with Netlify
+        if: github.event_name == 'pull_request'
+        run: npx --yes netlify-cli deploy --dir=_build/html --auth=${{ secrets.NETLIFY_AUTH_TOKEN }} --site=${{ secrets.NETLIFY_SITE_API_ID }} --alias="pr-${{ github.event.number }}" --no-build
