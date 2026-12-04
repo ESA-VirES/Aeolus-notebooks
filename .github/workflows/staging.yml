@@ -17,7 +17,10 @@ jobs:
       - uses: actions/checkout@v4
       - name: Execute notebooks and build book
         run: |
+          chmod -R 777 $GITHUB_WORKSPACE
           docker run -v $GITHUB_WORKSPACE:/home/jovyan -u root \
+            -e CHOWN_HOME=yes \
+            -e CHOWN_HOME_OPTS='-R' \
             -e VIRES_TOKEN=${{ secrets.VIRES_TOKEN }} \
             -e VIRES_TOKEN_STAGING=${{ secrets.VIRES_TOKEN_STAGING }} \
             -e MAAP_OFFLINE_TOKEN=${{ secrets.MAAP_OFFLINE_TOKEN }} \
